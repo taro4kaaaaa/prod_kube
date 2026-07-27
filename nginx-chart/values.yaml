@@ -60,3 +60,9 @@ volumeMounts:
   secret:
     name: nginx-secret-volume
     mountPath: /etc/nginx/secrets
+
+autoscaling:
+  enabled: true
+  minReplicas: 3
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 70

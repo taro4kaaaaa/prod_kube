@@ -3,8 +3,6 @@ kind: Pod
 
 metadata:
   name: "{{ include "nginx-chart.fullname" . }}-test"
-  labels:
-    {{- include "nginx-chart.labels" . | nindent 4 }}
   annotations:
     "helm.sh/hook": test
 
