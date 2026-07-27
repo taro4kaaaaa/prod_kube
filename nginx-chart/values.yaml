@@ -1,0 +1,62 @@
+replicaCount: 3
+
+image:
+  repository: nginx
+  pullPolicy: IfNotPresent
+  tag: "1.27-alpine"
+
+resources:
+  requests:
+    cpu: "100m"
+    memory: "128Mi"
+
+  limits:
+    cpu: "500m"
+    memory: "256Mi"
+
+service:
+  type: ClusterIP
+  port: 80
+
+ingress:
+  enabled: true
+  className: nginx
+  hosts:
+    - host: nginx.local
+      paths:
+        - path: /
+          pathType: Prefix
+  tls: []
+
+probes:
+  readiness:
+    enabled: true
+  liveness:
+    enabled: true
+
+configMap:
+  enabled: true
+  data:
+    default.conf: |
+      server {
+        listen 80;
+        location / {
+          root /usr/share/nginx/html;
+          index index.html;
+        }
+      }
+
+secret:
+  enabled: true
+  data:
+    DB_USER: admin
+    DB_PASSWORD: password
+
+volumeMounts:
+  config:
+    name: nginx-config-volume
+    mountPath: /etc/nginx/conf.d/default.conf
+    subPath: default.conf
+  secret:
+    name: nginx-secret-volume
+    mountPath: /etc/nginx/secrets
