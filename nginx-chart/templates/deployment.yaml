@@ -47,8 +47,14 @@ spec:
             subPath: {{ .Values.volumeMounts.config.subPath }}
           - name: {{ .Values.volumeMounts.secret.name }}
             mountPath: {{ .Values.volumeMounts.secret.mountPath }}
+          - name: nginx-storage
+            mountPath: /data
 
       volumes:
+        - name: nginx-storage
+          persistentVolumeClaim:
+            claimName: {{ include "nginx-chart.fullname" . }}-pvc
+
         - name: {{ .Values.volumeMounts.config.name }}
           configMap:
             name: {{ include "nginx-chart.fullname" . }}-config
